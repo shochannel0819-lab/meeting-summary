@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>打ち合わせ要約ツール｜DekiruDe</title>
+<!-- iPhoneのホーム画面に追加したときアプリのように全画面で開く設定 -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="要約ツール">
+<meta name="theme-color" content="#0f1419">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+  :root{
+    --bg:#0f1419; --panel:#1a222c; --panel2:#222d39;
+    --line:#2e3b48; --text:#e8edf2; --sub:#9fb0c0;
+    --accent:#3b82f6; --accent2:#2563eb; --ok:#22c55e; --warn:#f59e0b; --err:#ef4444;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.7;
+  }
+  .wrap{max-width:820px; margin:0 auto;
+    padding:calc(28px + env(safe-area-inset-top)) 18px calc(80px + env(safe-area-inset-bottom));}
+  h1{font-size:22px; margin:0 0 4px;}
+  .lede{color:var(--sub); font-size:14px; margin:0 0 24px;}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 18px; margin-bottom:16px;}
+  .step{display:flex; align-items:center; gap:8px; font-weight:700; margin-bottom:10px; font-size:15px;}
+  .num{display:inline-flex; width:24px; height:24px; border-radius:50%; background:var(--accent); color:#fff; align-items:center; justify-content:center; font-size:13px;}
+  label{font-size:13px; color:var(--sub); display:block; margin-bottom:6px;}
+  input[type=password],input[type=text],select,textarea{
+    width:100%; background:var(--panel2); border:1px solid var(--line); color:var(--text);
+    border-radius:9px; padding:10px 12px; font-size:14px; font-family:inherit;
+  }
+  textarea{resize:vertical; min-height:120px; line-height:1.6;}
+  .row{display:flex; gap:12px; flex-wrap:wrap;}
+  .row > div{flex:1; min-width:180px;}
+  .hint{font-size:12px; color:var(--sub); margin-top:6px;}
+  .hint a{color:var(--accent);}
+  .check{display:flex; align-items:center; gap:7px; margin-top:8px; font-size:13px; color:var(--sub);}
+  .check input{width:auto;}
+  #drop{
+    border:2px dashed var(--line); border-radius:12px; padding:34px 16px; text-align:center;
+    cursor:pointer; transition:.15s; background:var(--panel2);
+  }
+  #drop.hover{border-color:var(--accent); background:#1d2a3a;}
+  #drop .big{font-size:15px; font-weight:600;}
+  #drop .small{font-size:12px; color:var(--sub); margin-top:6px;}
+  #fileInfo{margin-top:12px; font-size:13px; display:none;}
+  .badge{display:inline-block; background:var(--panel2); border:1px solid var(--line); border-radius:6px; padding:2px 8px; margin-right:6px; font-size:12px;}
+  button.go{
+    width:100%; margin-top:14px; background:var(--accent); color:#fff; border:none;
+    border-radius:10px; padding:14px; font-size:16px; font-weight:700; cursor:pointer;
+  }
+  button.go:hover{background:var(--accent2);} button.go:disabled{opacity:.45; cursor:not-allowed;}
+  #status{margin-top:14px; font-size:14px; display:none;}
+  .spinner{display:inline-block; width:15px; height:15px; border:2px solid var(--line); border-top-color:var(--accent); border-radius:50%; animation:spin .8s linear infinite; vertical-align:-2px; margin-right:8px;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .msg-ok{color:var(--ok);} .msg-warn{color:var(--warn);} .msg-err{color:var(--err);}
+  #result{display:none; margin-top:8px;}
+  #resultText{white-space:pre-wrap; background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:16px; font-size:14px; max-height:520px; overflow:auto;}
+  .acts{display:flex; gap:10px; margin-top:12px;}
+  .acts button{flex:1; background:var(--panel2); color:var(--text); border:1px solid var(--line); border-radius:9px; padding:10px; font-size:13px; cursor:pointer;}
+  .acts button:hover{border-color:var(--accent);}
+  details{margin-top:10px;} summary{cursor:pointer; color:var(--sub); font-size:13px;}
+  .cost{font-size:12px; color:var(--sub); margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>打ち合わせ要約ツール</h1>
+  <p class="lede">音声を入れるだけで、議事録＋顧客の課題＋提案文ドラフトを自動作成します。（DekiruDe 合同会社）</p>
+
+  <!-- STEP 1 -->
+  <div class="card">
+    <div class="step"><span class="num">1</span>Gemini APIキーを入れる（最初の1回だけ）</div>
+    <label>APIキー</label>
+    <input type="password" id="apiKey" placeholder="AIza... で始まる文字列を貼り付け">
+    <label class="check"><input type="checkbox" id="saveKey" checked>このブラウザに保存する（次回から入力不要）</label>
+    <p class="hint">キーは <a href="https://aistudio.google.com/apikey" target="_blank">Google AI Studio（aistudio.google.com/apikey）</a> で無料で取得できます。「Create API key」を押すだけです。キーはあなたのブラウザ内だけに保存され、どこにも送信されません。</p>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="card">
+    <div class="step"><span class="num">2</span>打ち合わせの音声ファイルを入れる</div>
+    <div id="drop">
+      <div class="big">タップして音声ファイルを選ぶ</div>
+      <div class="small">（パソコンならドラッグ＆ドロップも可／MP3・WAV・M4A・ボイスメモなど）</div>
+    </div>
+    <input type="file" id="fileInput" accept="audio/*" style="display:none">
+    <div id="fileInfo"></div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="card">
+    <div class="step"><span class="num">3</span>出力の指示（必要なら編集できます）</div>
+    <div class="row" style="margin-bottom:12px;">
+      <div>
+        <label>使うAIモデル</label>
+        <select id="model">
+          <option value="gemini-2.5-flash">gemini-2.5-flash（推奨・高品質）</option>
+          <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite（最安）</option>
+        </select>
+      </div>
+    </div>
+    <label>指示文（プロンプト）</label>
+    <textarea id="prompt">これは打ち合わせ・商談の録音です。日本語で、できるだけ詳しく・具体的にまとめてください。短く要約しすぎないこと。後から読んだだけで打ち合わせの全体像が分かるレベルの詳しさにしてください。重要な数字・固有名詞・金額・日付・条件は省略せずそのまま記載すること。
+
+【1. 概要】
+- 日時・参加者・テーマ（音声から分かる範囲で）
+
+【2. 話し合った内容（詳細）】
+- 話の流れに沿って、出てきた論点・発言・背景を具体的に書く
+- 箇条書きで、各項目は1〜3文で内容が分かるように。要点だけの一言で終わらせない
+
+【3. 相手の課題・要望】
+- 相手が困っていること、求めていること、要望を、背景や理由も添えて具体的に箇条書き
+
+【4. こちらの宿題・次のアクション】
+- 自分（こちら側）がやるべきこと・提案すべきことを具体的に箇条書き
+- 分かる範囲で「誰が・いつまでに」も添える
+
+【5. 決定事項・保留事項】
+- 決まったこと／まだ決まっていないこと
+
+聞き取りに自信がない箇所は推測せず「（要確認）」と記してください。</textarea>
+    <button class="go" id="goBtn" disabled>要約する</button>
+    <div class="cost" id="costEstimate"></div>
+    <div id="status"></div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="card" id="result">
+    <div class="step"><span class="num">✓</span>結果</div>
+    <div id="resultText"></div>
+    <div class="acts">
+      <button id="copyBtn">コピー</button>
+      <button id="dlBtn">テキストで保存</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let audioFile = null;
+
+// --- APIキーの保存／復元 ---
+try{
+  const saved = localStorage.getItem("dekirude_gemini_key");
+  if(saved){ $("apiKey").value = saved; }
+}catch(e){}
+
+// --- ファイル選択 ---
+const drop = $("drop");
+drop.addEventListener("click", ()=> $("fileInput").click());
+$("fileInput").addEventListener("change", e=> handleFile(e.target.files[0]));
+["dragenter","dragover"].forEach(ev=> drop.addEventListener(ev, e=>{e.preventDefault(); drop.classList.add("hover");}));
+["dragleave","drop"].forEach(ev=> drop.addEventListener(ev, e=>{e.preventDefault(); drop.classList.remove("hover");}));
+drop.addEventListener("drop", e=> handleFile(e.dataTransfer.files[0]));
+
+function mimeFor(name, type){
+  if(type) return type;
+  const ext = (name.split(".").pop()||"").toLowerCase();
+  return {mp3:"audio/mpeg", wav:"audio/wav", m4a:"audio/mp4", mp4:"audio/mp4",
+          flac:"audio/flac", ogg:"audio/ogg", aac:"audio/aac", aiff:"audio/aiff"}[ext] || "audio/mpeg";
+}
+
+function handleFile(file){
+  if(!file) return;
+  audioFile = file;
+  const mb = (file.size/1024/1024).toFixed(1);
+  let warn = "";
+  if(file.size > 18*1024*1024){
+    warn = `<div class="msg-warn" style="margin-top:6px;">⚠ ファイルが ${mb}MB と大きめです。20MB を超えると読み込めない場合があります。長い録音は低音質(モノラル・低ビットレート)で書き出すと小さくできます。それでも難しい場合は次のステップ（Python版）で対応します。</div>`;
+  }
+  $("fileInfo").style.display = "block";
+  $("fileInfo").innerHTML = `<span class="badge">🎵 ${file.name}</span><span class="badge">${mb} MB</span>${warn}`;
+
+  // 再生時間からおおよそのコストを推定
+  const audio = new Audio(URL.createObjectURL(file));
+  audio.addEventListener("loadedmetadata", ()=>{
+    const sec = audio.duration;
+    if(isFinite(sec)){
+      const min = Math.round(sec/60);
+      const tokens = sec*32;            // 音声は約32トークン/秒
+      const flashYen = (tokens/1e6)*1*155;   // $1/100万トークン ×為替概算
+      const liteYen  = (tokens/1e6)*0.30*155;
+      $("costEstimate").textContent =
+        `録音 約${min}分 → 1回の概算コスト：Flash 約${flashYen.toFixed(0)}円／Flash-Lite 約${liteYen.toFixed(1)}円`;
+    }
+  });
+  updateBtn();
+}
+
+$("apiKey").addEventListener("input", updateBtn);
+function updateBtn(){ $("goBtn").disabled = !(audioFile && $("apiKey").value.trim()); }
+
+// --- ファイルをbase64に ---
+function toBase64(file){
+  return new Promise((res,rej)=>{
+    const r = new FileReader();
+    r.onload = ()=> res(r.result.split(",")[1]);
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+}
+
+// --- 要約実行 ---
+$("goBtn").addEventListener("click", run);
+async function run(){
+  const key = $("apiKey").value.trim();
+  const model = $("model").value;
+  const prompt = $("prompt").value;
+
+  if($("saveKey").checked){ try{ localStorage.setItem("dekirude_gemini_key", key); }catch(e){} }
+  else { try{ localStorage.removeItem("dekirude_gemini_key"); }catch(e){} }
+
+  $("goBtn").disabled = true;
+  $("result").style.display = "none";
+  setStatus(`<span class="spinner"></span>音声を読み込んでGeminiに送信中…（長い録音ほど時間がかかります）`, "");
+
+  try{
+    const b64 = await toBase64(audioFile);
+    const body = {
+      contents: [{
+        parts: [
+          { text: prompt },
+          { inline_data: { mime_type: mimeFor(audioFile.name, audioFile.type), data: b64 } }
+        ]
+      }],
+      generationConfig: {
+        maxOutputTokens: 16384,   // 長い詳細な要約を出せるように上限を大きく
+        temperature: 0.4
+      }
+    };
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+    const resp = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+    const data = await resp.json();
+
+    if(!resp.ok){
+      const m = data.error ? data.error.message : ("HTTP "+resp.status);
+      throw new Error(m);
+    }
+    const out = data?.candidates?.[0]?.content?.parts?.map(p=>p.text).join("") || "（結果が空でした。音声が短すぎる/無音の可能性があります）";
+    $("resultText").textContent = out;
+    $("result").style.display = "block";
+    setStatus(`<span class="msg-ok">✓ 完成しました。下に結果が出ています。</span>`, "");
+    $("result").scrollIntoView({behavior:"smooth"});
+  }catch(err){
+    let tip = "";
+    const msg = String(err.message||err);
+    if(/API key|API_KEY|invalid/i.test(msg)) tip = "→ APIキーが正しいか確認してください。";
+    else if(/quota|RESOURCE_EXHAUSTED|429/i.test(msg)) tip = "→ 無料枠の上限に達した可能性。少し待つか課金設定を確認。";
+    else if(/Failed to fetch|NetworkError/i.test(msg)) tip = "→ ネット接続、またはファイルが大きすぎる可能性があります。";
+    setStatus(`<span class="msg-err">エラー：${msg}</span> ${tip}`, "");
+  }finally{
+    $("goBtn").disabled = false;
+  }
+}
+
+function setStatus(html){ $("status").style.display="block"; $("status").innerHTML = html; }
+
+// --- コピー／保存 ---
+$("copyBtn").addEventListener("click", ()=>{
+  navigator.clipboard.writeText($("resultText").textContent);
+  $("copyBtn").textContent = "コピーしました ✓";
+  setTimeout(()=> $("copyBtn").textContent="コピー", 1500);
+});
+$("dlBtn").addEventListener("click", ()=>{
+  const blob = new Blob([$("resultText").textContent], {type:"text/plain;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "議事録_提案文_"+new Date().toISOString().slice(0,10)+".txt";
+  a.click();
+});
+</script>
+</body>
+</html>

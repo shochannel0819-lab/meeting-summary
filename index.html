@@ -88,7 +88,7 @@
       <div class="big">タップして音声ファイルを選ぶ</div>
       <div class="small">（パソコンならドラッグ＆ドロップも可／MP3・WAV・M4A・ボイスメモなど）</div>
     </div>
-    <input type="file" id="fileInput" accept="audio/*" style="display:none">
+    <input type="file" id="fileInput" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg,.flac,.mp4" style="display:none">
     <div id="fileInfo"></div>
   </div>
 
@@ -172,7 +172,7 @@ function handleFile(file){
   const mb = (file.size/1024/1024).toFixed(1);
   let warn = "";
   if(file.size > 18*1024*1024){
-    warn = `<div class="msg-warn" style="margin-top:6px;">⚠ ファイルが ${mb}MB と大きめです。20MB を超えると読み込めない場合があります。長い録音は低音質(モノラル・低ビットレート)で書き出すと小さくできます。それでも難しい場合は次のステップ（Python版）で対応します。</div>`;
+    warn = `<div class="hint" style="margin-top:6px;">ファイルが ${mb}MB と大きいので、自動でアップロード方式（File API）に切り替えて処理します。長い録音でもそのままでOKです。</div>`;
   }
   $("fileInfo").style.display = "block";
   $("fileInfo").innerHTML = `<span class="badge">🎵 ${file.name}</span><span class="badge">${mb} MB</span>${warn}`;
@@ -206,6 +206,50 @@ function toBase64(file){
   });
 }
 
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+
+// --- 大きいファイル用：File APIにアップロードしてfile_uriを得る ---
+async function uploadViaFileAPI(file, key, mime){
+  // 1) アップロード用セッションを開始（送信先URLをもらう）
+  const start = await fetch(`https://generativelanguage.googleapis.com/upload/v1beta/files?key=${encodeURIComponent(key)}`, {
+    method:"POST",
+    headers:{
+      "X-Goog-Upload-Protocol":"resumable",
+      "X-Goog-Upload-Command":"start",
+      "X-Goog-Upload-Header-Content-Length":String(file.size),
+      "X-Goog-Upload-Header-Content-Type":mime,
+      "Content-Type":"application/json"
+    },
+    body: JSON.stringify({ file:{ display_name:file.name } })
+  });
+  if(!start.ok){ throw new Error("アップロード開始に失敗: "+(await start.text())); }
+  const uploadUrl = start.headers.get("X-Goog-Upload-URL");
+  if(!uploadUrl){ throw new Error("アップロードURLを取得できませんでした"); }
+
+  // 2) ファイル本体を送信して確定
+  const up = await fetch(uploadUrl, {
+    method:"POST",
+    headers:{
+      "X-Goog-Upload-Offset":"0",
+      "X-Goog-Upload-Command":"upload, finalize"
+    },
+    body: file
+  });
+  if(!up.ok){ throw new Error("ファイル送信に失敗: "+(await up.text())); }
+  let info = await up.json();
+  let f = info.file;
+
+  // 3) 音声が処理中(PROCESSING)の間は待つ→ACTIVEになったら使える
+  while(f && f.state === "PROCESSING"){
+    setStatus(`<span class="spinner"></span>音声をアップロード済み。Google側で処理中…（長い録音ほど時間がかかります）`, "");
+    await sleep(2500);
+    const g = await fetch(`https://generativelanguage.googleapis.com/v1beta/${f.name}?key=${encodeURIComponent(key)}`);
+    f = await g.json();
+  }
+  if(!f || f.state === "FAILED"){ throw new Error("音声の処理に失敗しました（ファイル形式をご確認ください）"); }
+  return f; // f.uri を使う
+}
+
 // --- 要約実行 ---
 $("goBtn").addEventListener("click", run);
 async function run(){
@@ -221,12 +265,24 @@ async function run(){
   setStatus(`<span class="spinner"></span>音声を読み込んでGeminiに送信中…（長い録音ほど時間がかかります）`, "");
 
   try{
-    const b64 = await toBase64(audioFile);
+    const mime = mimeFor(audioFile.name, audioFile.type);
+    let audioPart;
+    if(audioFile.size > 18*1024*1024){
+      // 大きいファイル：先にアップロードしてからURIで参照
+      setStatus(`<span class="spinner"></span>音声をアップロード中…（20MB超のため自動でアップロード方式）`, "");
+      const f = await uploadViaFileAPI(audioFile, key, mime);
+      audioPart = { file_data: { mime_type: mime, file_uri: f.uri } };
+    }else{
+      // 小さいファイル：そのまま埋め込み（高速）
+      const b64 = await toBase64(audioFile);
+      audioPart = { inline_data: { mime_type: mime, data: b64 } };
+    }
+    setStatus(`<span class="spinner"></span>Geminiに送信して要約を作成中…（長い録音ほど時間がかかります）`, "");
     const body = {
       contents: [{
         parts: [
           { text: prompt },
-          { inline_data: { mime_type: mimeFor(audioFile.name, audioFile.type), data: b64 } }
+          audioPart
         ]
       }],
       generationConfig: {

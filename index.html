@@ -65,6 +65,18 @@
   .acts button:hover{border-color:var(--accent);}
   details{margin-top:10px;} summary{cursor:pointer; color:var(--sub); font-size:13px;}
   .cost{font-size:12px; color:var(--sub); margin-top:6px;}
+
+  /* PDF保存（印刷）用 */
+  #printDoc{display:none;}
+  @media print{
+    body{background:#fff; color:#000;}
+    .wrap{display:none !important;}
+    #printDoc{display:block !important; padding:24px; color:#000;}
+    .pd-brand{font-size:12px; color:#555;}
+    .pd-title{font-size:20px; margin:4px 0 2px;}
+    .pd-meta{font-size:12px; color:#555; margin-bottom:18px;}
+    .pd-body{white-space:pre-wrap; font-size:13px; line-height:1.8;}
+  }
 </style>
 </head>
 <body>
@@ -83,13 +95,18 @@
 
   <!-- STEP 2 -->
   <div class="card">
-    <div class="step"><span class="num">2</span>打ち合わせの音声ファイルを入れる</div>
+    <div class="step"><span class="num">2</span>音声ファイル、または文字起こしテキストを入れる</div>
     <div id="drop">
       <div class="big">タップして音声ファイルを選ぶ</div>
       <div class="small">（パソコンならドラッグ＆ドロップも可／MP3・WAV・M4A・ボイスメモなど）</div>
     </div>
     <input type="file" id="fileInput" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg,.flac,.mp4" style="display:none">
     <div id="fileInfo"></div>
+
+    <div style="text-align:center; color:var(--sub); font-size:12px; margin:16px 0 10px;">― または ―</div>
+    <label>文字起こしテキストを貼り付け（iPhoneボイスメモの文字起こしなど）</label>
+    <textarea id="transcript" placeholder="ここに文字起こししたテキストを貼ると、音声を送らずに要約します。軽くて速く、ファイルサイズの制限もありません。"></textarea>
+    <p class="hint">テキストを貼った場合は、音声より<strong>速く・安く</strong>要約できます。音声ファイルとテキストの両方がある場合は、テキストを優先します。</p>
   </div>
 
   <!-- STEP 3 -->
@@ -105,24 +122,29 @@
       </div>
     </div>
     <label>指示文（プロンプト）</label>
-    <textarea id="prompt">これは打ち合わせ・商談の録音です。日本語で、できるだけ詳しく・具体的にまとめてください。短く要約しすぎないこと。後から読んだだけで打ち合わせの全体像が分かるレベルの詳しさにしてください。重要な数字・固有名詞・金額・日付・条件は省略せずそのまま記載すること。
+    <textarea id="prompt">これは打ち合わせ・商談の録音（または文字起こし）です。日本語で要約してください。
 
-【1. 概要】
-- 日時・参加者・テーマ（音声から分かる範囲で）
+■こちら側（自社）：大栄環境（大栄衛生）
+　↑この会社（自社）のサービス紹介・会社説明・実績アピールは要約に含めないでください。自社が話した内容は「相手にどんな提案・約束をしたか」だけ拾えば十分です。会社が変わったらこの行を書き換えてください。
 
-【2. 話し合った内容（詳細）】
-- 話の流れに沿って、出てきた論点・発言・背景を具体的に書く
-- 箇条書きで、各項目は1〜3文で内容が分かるように。要点だけの一言で終わらせない
+■目的：相手（お客様）の状況・課題・要望を正確につかみ、次にこちらが何をすべきかを明確にすること。
 
-【3. 相手の課題・要望】
-- 相手が困っていること、求めていること、要望を、背景や理由も添えて具体的に箇条書き
+相手側の情報を中心に、要点を絞って簡潔にまとめてください。だらだら長くせず、後から見返してすぐ使えるレベルに。重要な数字・固有名詞・金額・日付・条件は省略しないこと。
 
-【4. こちらの宿題・次のアクション】
-- 自分（こちら側）がやるべきこと・提案すべきことを具体的に箇条書き
-- 分かる範囲で「誰が・いつまでに」も添える
+【1. 相手の基本情報】
+- 相手の会社名・事業内容・参加者（分かる範囲で簡潔に）
 
-【5. 決定事項・保留事項】
-- 決まったこと／まだ決まっていないこと
+【2. 相手の状況・背景】
+- 相手が今おかれている状況、抱えている事情を簡潔に
+
+【3. 相手の課題・困りごと】
+- 相手が困っていること・解決したいことを、背景や理由を添えて箇条書き
+
+【4. 相手の要望・関心】
+- 相手が求めていること、興味を示したこと
+
+【5. 次のアクション（こちらの宿題）】
+- こちらがやるべきこと・提案すべきことを箇条書き（分かれば「誰が・いつまでに」も）
 
 聞き取りに自信がない箇所は推測せず「（要確認）」と記してください。</textarea>
     <button class="go" id="goBtn" disabled>要約する</button>
@@ -137,8 +159,17 @@
     <div class="acts">
       <button id="copyBtn">コピー</button>
       <button id="dlBtn">テキストで保存</button>
+      <button id="pdfBtn">PDFで保存</button>
     </div>
   </div>
+</div>
+
+<!-- 印刷（PDF保存）専用の表示。普段は隠れていて、PDF保存のときだけ出る -->
+<div id="printDoc">
+  <div class="pd-brand">DekiruDe 合同会社</div>
+  <h1 class="pd-title">打ち合わせ要約</h1>
+  <div class="pd-meta" id="printMeta"></div>
+  <div class="pd-body" id="printBody"></div>
 </div>
 
 <script>
@@ -194,7 +225,11 @@ function handleFile(file){
 }
 
 $("apiKey").addEventListener("input", updateBtn);
-function updateBtn(){ $("goBtn").disabled = !(audioFile && $("apiKey").value.trim()); }
+$("transcript").addEventListener("input", updateBtn);
+function updateBtn(){
+  const hasInput = audioFile || $("transcript").value.trim();
+  $("goBtn").disabled = !(hasInput && $("apiKey").value.trim());
+}
 
 // --- ファイルをbase64に ---
 function toBase64(file){
@@ -265,26 +300,31 @@ async function run(){
   setStatus(`<span class="spinner"></span>音声を読み込んでGeminiに送信中…（長い録音ほど時間がかかります）`, "");
 
   try{
-    const mime = mimeFor(audioFile.name, audioFile.type);
-    let audioPart;
-    if(audioFile.size > 18*1024*1024){
-      // 大きいファイル：先にアップロードしてからURIで参照
-      setStatus(`<span class="spinner"></span>音声をアップロード中…（20MB超のため自動でアップロード方式）`, "");
-      const f = await uploadViaFileAPI(audioFile, key, mime);
-      audioPart = { file_data: { mime_type: mime, file_uri: f.uri } };
+    const transcript = $("transcript").value.trim();
+    let parts;
+    if(transcript){
+      // テキストモード：文字起こしをそのまま送る（軽い・速い・サイズ制限なし）
+      setStatus(`<span class="spinner"></span>文字起こしテキストを要約中…（軽量モード）`, "");
+      parts = [ { text: prompt + "\n\n--- 以下が打ち合わせの文字起こしです ---\n" + transcript } ];
     }else{
-      // 小さいファイル：そのまま埋め込み（高速）
-      const b64 = await toBase64(audioFile);
-      audioPart = { inline_data: { mime_type: mime, data: b64 } };
+      // 音声モード
+      const mime = mimeFor(audioFile.name, audioFile.type);
+      let audioPart;
+      if(audioFile.size > 18*1024*1024){
+        // 大きいファイル：先にアップロードしてからURIで参照
+        setStatus(`<span class="spinner"></span>音声をアップロード中…（20MB超のため自動でアップロード方式）`, "");
+        const f = await uploadViaFileAPI(audioFile, key, mime);
+        audioPart = { file_data: { mime_type: mime, file_uri: f.uri } };
+      }else{
+        // 小さいファイル：そのまま埋め込み（高速）
+        const b64 = await toBase64(audioFile);
+        audioPart = { inline_data: { mime_type: mime, data: b64 } };
+      }
+      setStatus(`<span class="spinner"></span>Geminiに送信して要約を作成中…（長い録音ほど時間がかかります）`, "");
+      parts = [ { text: prompt }, audioPart ];
     }
-    setStatus(`<span class="spinner"></span>Geminiに送信して要約を作成中…（長い録音ほど時間がかかります）`, "");
     const body = {
-      contents: [{
-        parts: [
-          { text: prompt },
-          audioPart
-        ]
-      }],
+      contents: [{ parts }],
       generationConfig: {
         maxOutputTokens: 16384,   // 長い詳細な要約を出せるように上限を大きく
         temperature: 0.4
@@ -329,6 +369,13 @@ $("dlBtn").addEventListener("click", ()=>{
   a.href = URL.createObjectURL(blob);
   a.download = "議事録_提案文_"+new Date().toISOString().slice(0,10)+".txt";
   a.click();
+});
+
+// --- PDFで保存（iPhone/PC標準の「PDFとして保存」を使う） ---
+$("pdfBtn").addEventListener("click", ()=>{
+  $("printBody").textContent = $("resultText").textContent;
+  $("printMeta").textContent = "作成日：" + new Date().toLocaleDateString("ja-JP");
+  window.print();   // iPhoneは出てきた画面で共有→「"ファイル"に保存」でPDFになる
 });
 </script>
 </body>
